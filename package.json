@@ -110,7 +110,7 @@
     "brace-expansion": "^5.0.12",
     "@opentelemetry/core": "^2.8.0",
     "js-yaml": "^4.3.2",
-    "http-proxy-middleware": "^2.0.10",
+    "http-proxy-middleware": "^2.0.12",
     "next/sharp": "^0.35.4",
     "next/postcss": "^8.5.12"
   }
