@@ -112,6 +112,9 @@
     "js-yaml": "^4.3.2",
     "http-proxy-middleware": "^2.0.12",
     "next/sharp": "^0.35.4",
-    "next/postcss": "^8.5.12"
+    "next/postcss": "^8.5.12",
+    "compression": "^1.8.2",
+    "@graphql-tools/utils@npm:^10.0.0": "^12.1.0",
+    "@graphql-tools/utils@npm:^11.0.0": "^12.1.0"
   }
 }
