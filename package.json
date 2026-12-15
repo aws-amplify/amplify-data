@@ -116,6 +116,7 @@
     "next/postcss": "^8.5.12",
     "compression": "^1.8.2",
     "@graphql-tools/utils@npm:^10.0.0": "^12.1.0",
-    "@graphql-tools/utils@npm:^11.0.0": "^12.1.0"
+    "@graphql-tools/utils@npm:^11.0.0": "^12.1.0",
+    "glob@npm:^13.0.6": "^15.0.5"
   }
 }
