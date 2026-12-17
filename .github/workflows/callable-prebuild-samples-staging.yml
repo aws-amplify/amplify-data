@@ -3,7 +3,7 @@ name: Prebuild AmplifyJsSamplesStaging
 on:
   workflow_call:
     secrets:
-      AMPLIFY_JS_SAMPLES_STAGING_READ:
+      AWS_AMPLIFY_OPS_APP_PRIVATE_KEY:
         required: true
 
 permissions:
@@ -21,4 +21,5 @@ jobs:
       - name: Setup samples staging
         uses: ./amplify-data/.github/actions/setup-samples-staging
         with:
-          AMPLIFY_JS_SAMPLES_STAGING_READ: ${{ secrets.AMPLIFY_JS_SAMPLES_STAGING_READ }}
+          CLIENT_ID: ${{ vars.AWS_AMPLIFY_OPS_APP_CLIENT_ID }}
+          APP_PRIVATE_KEY: ${{ secrets.AWS_AMPLIFY_OPS_APP_PRIVATE_KEY }}
