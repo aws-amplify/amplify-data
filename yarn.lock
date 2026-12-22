@@ -18944,14 +18944,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lru.min@npm:^1.1.0":
-  version: 1.1.4
-  resolution: "lru.min@npm:1.1.4"
-  checksum: 10c0/d9cce4d9988ced2b2dd199f47016adefda27e8405a7f63b86a54e574d254bb0099ff9e91846b0c20379348e7a03d6f4de8b8f8cdfd5265b36eb3ec07bcf72f96
-  languageName: node
-  linkType: hard
-
-"lru.min@npm:^1.1.4":
+"lru.min@npm:^1.1.5":
   version: 1.1.5
   resolution: "lru.min@npm:1.1.5"
   checksum: 10c0/28580d8d03728ad4dc0fce4a8f56c3a5b8e25fbf51b0c4c64ca0cf7da5a2032b6d7c5ae206b42fbb271a85bc1686b22c9d1a1a675c54b68e797a396f72af9ae4
@@ -19324,29 +19317,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mysql2@npm:^3.23.1":
-  version: 3.24.4
-  resolution: "mysql2@npm:3.24.4"
+"mysql2@npm:^3.27.0":
+  version: 3.27.0
+  resolution: "mysql2@npm:3.27.0"
   dependencies:
     aws-ssl-profiles: "npm:^1.1.2"
     generate-function: "npm:^2.3.1"
     iconv-lite: "npm:^0.7.3"
     long: "npm:^5.3.2"
-    lru.min: "npm:^1.1.4"
-    named-placeholders: "npm:^1.1.6"
-    sql-escaper: "npm:^1.5.1"
+    lru.min: "npm:^1.1.5"
+    sql-escaper: "npm:^1.10.0"
   peerDependencies:
     "@types/node": ">= 8"
-  checksum: 10c0/12205aeb5d5a6902aa02b6e5ef6b717eb695db48bed07a2ded80f726fe05379c13118452da5f23788114b0a3d8976883e5f5e097e482426349977866d822b00d
-  languageName: node
-  linkType: hard
-
-"named-placeholders@npm:^1.1.6":
-  version: 1.1.6
-  resolution: "named-placeholders@npm:1.1.6"
-  dependencies:
-    lru.min: "npm:^1.1.0"
-  checksum: 10c0/65b7ffaf932a371602e4153808601e8f377d7fc85fa15b491ee821418e52ab4950155b840803a6eaf3d5b94d6e8aedc1bee723475541cb4713feb3544dca9336
+  checksum: 10c0/49aa4fcc5c87deac111a5cec84a753c195a56d427388a3311cc3afd94999e323952d4f2e4e735047f3d7dee14bc73faa5803ad36b1b30abbd59cb91d2d90b291
   languageName: node
   linkType: hard
 
@@ -22004,10 +21987,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sql-escaper@npm:^1.5.1":
-  version: 1.5.2
-  resolution: "sql-escaper@npm:1.5.2"
-  checksum: 10c0/44a3dec22687b25b4f2866dbf736dbf85397475ab0ece65e0e0cd7da002cd1e9c8e45325e0e64c373278a77e23aa734f8b168e3a0b08dd824ab6675b77895aa1
+"sql-escaper@npm:^1.10.0":
+  version: 1.10.5
+  resolution: "sql-escaper@npm:1.10.5"
+  checksum: 10c0/896c7a423a579d5693925195e30fc466a27288fd6a1148a1c8aa3f649889fedda3e3c22735b6a695508b479937ff96e08767114a51927e79ea517822864c819d
   languageName: node
   linkType: hard
 
