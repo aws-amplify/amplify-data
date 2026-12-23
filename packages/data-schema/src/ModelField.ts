@@ -224,12 +224,11 @@ function _field<T extends ModelFieldTypeParamOuter, FT extends ModelFieldType>(
 
       return this;
     },
-    array(): ModelField<ArrayField<T>, 'array', undefined, FT> {
+    array(): ModelField<T | ArrayField<T>, 'array', undefined, FT> {
       data.array = true;
       _meta.lastInvokedMethod = 'array';
 
-      // Widen `T` so that the declared return type is still checked against `this`
-      return this as ModelField<T | ArrayField<T>, never, undefined, FT>;
+      return this;
     },
     default(val) {
       data.default = typeof val === 'undefined' ? __generated : val;
