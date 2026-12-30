@@ -117,9 +117,10 @@ export type ModelField<
      * Internal non-omittable method that allows `BaseModelField` to retain a reference to `T` type arg in `ModelField`.
      * Since all public methods are omittable, the evaluated `BaseModelField` loses type information unless
      * some property on the type is guaranteed to reference `T`
+     * This must reference `T` directly. If it returns `ModelField<T, ...>`, TypeScript 7.1 no longer infers `T` from it
      * Context: https://github.com/aws-amplify/amplify-data/pull/406/files#r1869481467
      */
-    [internal](): ModelField<T, UsedMethod, Auth, FT>;
+    [internal](value: T): void;
 
     /**
      * Marks a field as required.
@@ -223,7 +224,7 @@ function _field<T extends ModelFieldTypeParamOuter, FT extends ModelFieldType>(
 
       return this;
     },
-    array(): ModelField<ArrayField<T>, 'array', undefined, FT> {
+    array(): ModelField<T | ArrayField<T>, 'array', undefined, FT> {
       data.array = true;
       _meta.lastInvokedMethod = 'array';
 
