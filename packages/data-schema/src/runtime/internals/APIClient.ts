@@ -772,19 +772,7 @@ export function selectionSetIRToString(
     if (value === FIELD_IR) {
       res.push(fieldName);
     } else if (typeof value === 'object' && value !== null) {
-      if (value?.items) {
-        res.push(
-          fieldName,
-          '{',
-          'items',
-          '{',
-          selectionSetIRToString(value.items),
-          '}',
-          '}',
-        );
-      } else {
-        res.push(fieldName, '{', selectionSetIRToString(value), '}');
-      }
+      res.push(fieldName, '{', selectionSetIRToString(value), '}');
     }
   });
 
