@@ -792,6 +792,87 @@ describe('flattenItems', () => {
 
       expect(generated).toEqual(expected);
     });
+
+    describe('when a custom type has its own field named `items`', () => {
+      const field = (name: string, type: unknown, isArray = false) => ({
+        name,
+        type,
+        isArray,
+        isRequired: false,
+        attributes: [],
+      });
+
+      const primaryKeyInfo = {
+        isCustomPrimaryKey: false,
+        primaryKeyFieldName: 'id',
+        sortKeyFieldNames: [],
+      };
+
+      const introspection = {
+        version: 1,
+        enums: {},
+        nonModels: {
+          Block: { name: 'Block', fields: { yards: field('yards', 'Int') } },
+          Snapshot: {
+            name: 'Snapshot',
+            fields: {
+              title: field('title', 'String'),
+              items: field('items', { nonModel: 'Block' }, true),
+              totalYards: field('totalYards', 'Int'),
+            },
+          },
+        },
+        models: {
+          Saved: {
+            name: 'Saved',
+            pluralName: 'Saveds',
+            syncable: true,
+            attributes: [],
+            primaryKeyInfo,
+            fields: {
+              id: field('id', 'ID'),
+              warmUp: field('warmUp', { nonModel: 'Snapshot' }),
+              laps: field('laps', { model: 'Lap' }, true),
+            },
+          },
+          Lap: {
+            name: 'Lap',
+            pluralName: 'Laps',
+            syncable: true,
+            attributes: [],
+            primaryKeyInfo,
+            fields: {
+              id: field('id', 'ID'),
+              snapshot: field('snapshot', { nonModel: 'Snapshot' }),
+            },
+          },
+        },
+      } as unknown as ModelIntrospectionSchema;
+
+      it('keeps the sibling fields in the default selection set', () => {
+        expect(generateSelectionSet(introspection, 'Saved')).toEqual(
+          'id warmUp { title items { yards } totalYards }',
+        );
+      });
+
+      it('keeps the sibling fields in a custom selection set', () => {
+        expect(
+          generateSelectionSet(introspection, 'Saved', [
+            'warmUp.title',
+            'warmUp.items.*',
+            'warmUp.totalYards',
+          ]),
+        ).toEqual('warmUp { title items { yards } totalYards }');
+      });
+
+      it('keeps the sibling fields inside a hasMany relationship', () => {
+        expect(
+          generateSelectionSet(introspection, 'Saved', ['laps.*']),
+        ).toEqual(
+          'laps { items { id snapshot { title items { yards } totalYards } } }',
+        );
+      });
+    });
   });
 });
 
