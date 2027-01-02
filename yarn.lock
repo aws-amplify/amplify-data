@@ -12502,7 +12502,7 @@ __metadata:
     eslint-config-prettier: "npm:^10.1.8"
     eslint-plugin-import-x: "npm:^4.20.4"
     execa: "npm:^9.2.0"
-    glob: "npm:^15.0.20"
+    glob: "npm:^15.0.21"
     husky: "npm:^9.0.11"
     jest: "npm:^29.7.0"
     jest-tsd: "npm:^0.2.2"
@@ -16227,13 +16227,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"glob@npm:^15.0.20":
-  version: 15.0.20
-  resolution: "glob@npm:15.0.20"
+"glob@npm:^15.0.21":
+  version: 15.0.21
+  resolution: "glob@npm:15.0.21"
   dependencies:
-    minimatch: "npm:^11.0.31"
+    minimatch: "npm:^11.0.33"
     path-scurry: "npm:^4.1.8"
-  checksum: 10c0/4991d7f2508db48658e54fe4786d2e500c1106698fc421856660e2fa71157f8548d7b1166d1c50324e657b9c88773960bd4c19290e1b47d3f8ba64fba0c8c97c
+  checksum: 10c0/61a3a1f95b7dc8cdcbca667feb445e415e94dddb141f1b3d5f4fb1d876ada2b5273ea6295c88f39bd675e6345fbaa41321e7f607060fac14ee19705630f83ee3
   languageName: node
   linkType: hard
 
